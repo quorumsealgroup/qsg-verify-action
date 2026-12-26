@@ -1,0 +1,40 @@
+name: "QSG Verify — Offline SHA-256 Checksum Verifier"
+author: "Quorum Seal Group"
+description: "Zero-dependency, offline SHA-256 verification for a single file or a SHA256SUMS.txt / CHECKSUMS.txt manifest. Fail-closed, no network calls, no telemetry."
+
+branding:
+  icon: "shield"
+  color: "gray-dark"
+
+inputs:
+  manifest:
+    description: "Path to a SHA256SUMS.txt / CHECKSUMS.txt manifest (lines of '<64-hex-sha256>  <relative-path>' or '<64-hex-sha256> *<relative-path>'). Relative paths resolve from base-dir."
+    required: false
+  file:
+    description: "Path to a single file to verify against expected-sha256."
+    required: false
+  expected-sha256:
+    description: "Expected 64-character hex SHA-256 digest for the single file."
+    required: false
+  base-dir:
+    description: "Base directory for resolving relative paths in the manifest and relative file paths. Defaults to the workspace root."
+    required: false
+    default: "."
+  fail-on-mismatch:
+    description: "Fail the step (non-zero exit) on any mismatch, missing file, path traversal, symlink escape, or malformed manifest line. Set to false to report only."
+    required: false
+    default: "true"
+
+outputs:
+  verdict:
+    description: "VERIFIED when every checked file matched; TAMPER otherwise."
+  verified-count:
+    description: "Number of files whose SHA-256 digest matched."
+  failed-count:
+    description: "Number of files that mismatched, were missing, or were rejected."
+  json-report:
+    description: "Machine-readable JSON report of the verification run."
+
+runs:
+  using: "node20"
+  main: "src/index.mjs"
