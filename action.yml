@@ -1,6 +1,6 @@
 name: "QSG Verify — Offline SHA-256 Checksum Verifier"
 author: "Quorum Seal Group"
-description: "Zero-dependency, offline SHA-256 verification for a single file or a SHA256SUMS.txt / CHECKSUMS.txt manifest. Fail-closed, no network calls, no telemetry."
+description: "Zero-dependency, offline SHA-256 verification for files and SHA256SUMS/CHECKSUMS manifests. Fail-closed, zero telemetry."
 
 branding:
   icon: "shield"
